@@ -12,8 +12,6 @@ Designed a modern and user-friendly transport booking mobile app using Figma.
 ## Tools Used
 - Figma
 
-## Prototype
-(Add your Figma link here)
 
 ## Author
 Your Name
