@@ -1,2 +1,19 @@
-# -EasyGo-UIUX
-EasyGo is a modern transport booking UI/UX design project created using Figma and implemented as a responsive web interface using HTML and CSS. It focuses on providing a smooth, user-friendly experience for booking rides and managing travel.
+# EasyGo – Transport Booking App UI/UX
+
+## Description
+Designed a modern and user-friendly transport booking mobile app using Figma.
+
+## Features
+- Clean and simple UI
+- Booking interface
+- Route selection
+- Payment screen
+
+## Tools Used
+- Figma
+
+## Prototype
+(Add your Figma link here)
+
+## Author
+Your Name
