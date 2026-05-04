@@ -1,0 +1,639 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --eg-blue:#1A6FE8;--eg-blue-lt:#E8F1FD;--eg-blue-dk:#0D4CB0;
+    --eg-green:#16A34A;--eg-green-lt:#DCFCE7;
+    --eg-orange:#F97316;--eg-orange-lt:#FFF1E6;
+    --eg-gray:#F7F8FA;--eg-border:#E8ECF2;
+    --eg-text:#1A1D23;--eg-muted:#6B7280;--eg-white:#FFFFFF;
+    --r:14px;--r-sm:8px;--r-lg:20px;--r-xl:28px;
+  }
+  body{font-family:'Nunito',sans-serif;background:#EFF2F7;display:flex;flex-direction:column;align-items:center;padding:24px 16px 40px;}
+  .app-label{font-family:'Poppins',sans-serif;font-size:11px;font-weight:600;color:var(--eg-muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;}
+
+  .screen-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:28px;}
+  .snav{background:var(--eg-white);border:1.5px solid var(--eg-border);border-radius:40px;padding:7px 16px;font-size:12px;font-weight:700;color:var(--eg-muted);cursor:pointer;transition:all .18s;font-family:'Nunito',sans-serif;}
+  .snav:hover{border-color:var(--eg-blue);color:var(--eg-blue);}
+  .snav.active{background:var(--eg-blue);border-color:var(--eg-blue);color:#fff;}
+
+  .phone-wrap{position:relative;width:375px;}
+  .phone-frame{background:var(--eg-white);border-radius:44px;border:2.5px solid #D1D9E8;overflow:hidden;min-height:780px;box-shadow:0 12px 48px rgba(26,111,232,.13),0 2px 8px rgba(0,0,0,.06);position:relative;}
+  .status-bar{background:var(--eg-white);display:flex;justify-content:space-between;align-items:center;padding:14px 24px 8px;font-size:12px;font-weight:700;color:var(--eg-text);}
+  .status-icons{display:flex;gap:6px;align-items:center;}
+  .screen{display:none;flex-direction:column;min-height:720px;}
+  .screen.active{display:flex;}
+
+  /* SCREEN 1 — Onboarding */
+  .s1-hero{background:linear-gradient(155deg,#1A6FE8 0%,#0D4CB0 55%,#0A3A8A 100%);flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 28px 0;position:relative;overflow:hidden;}
+  .s1-circle1{position:absolute;width:260px;height:260px;border:1.5px solid rgba(255,255,255,.12);border-radius:50%;top:-60px;right:-80px;}
+  .s1-circle2{position:absolute;width:160px;height:160px;border:1.5px solid rgba(255,255,255,.08);border-radius:50%;bottom:40px;left:-50px;}
+  .s1-logo{display:flex;align-items:center;gap:10px;margin-bottom:36px;}
+  .s1-logo-mark{width:44px;height:44px;background:rgba(255,255,255,.18);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+  .s1-logo-text{font-family:'Poppins',sans-serif;font-size:26px;font-weight:700;color:#fff;}
+  .s1-logo-text span{color:#7EC8FF;}
+  .s1-bus-card{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:20px;width:100%;margin-bottom:20px;backdrop-filter:blur(6px);}
+  .s1-route-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .s1-dot{width:10px;height:10px;border-radius:50%;background:#fff;}
+  .s1-dot.dest{background:#FFD166;}
+  .s1-line{flex:1;height:1.5px;background:rgba(255,255,255,.3);position:relative;}
+  .s1-line::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5);}
+  .s1-city{font-size:13px;font-weight:700;color:#fff;}
+  .s1-chip-row{display:flex;gap:8px;}
+  .s1-chip{background:rgba(255,255,255,.2);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:600;color:#fff;}
+  .s1-headline{font-family:'Poppins',sans-serif;font-size:28px;font-weight:700;color:#fff;text-align:center;line-height:1.3;margin-bottom:12px;}
+  .s1-sub{font-size:14px;color:rgba(255,255,255,.72);text-align:center;line-height:1.6;}
+  .s1-bottom{background:var(--eg-white);border-radius:28px 28px 0 0;padding:28px 24px 24px;}
+  .mode-pills{display:flex;gap:10px;justify-content:center;margin-bottom:24px;}
+  .mode-pill{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--eg-gray);border-radius:14px;padding:12px 14px;flex:1;cursor:pointer;border:2px solid transparent;transition:all .15s;}
+  .mode-pill.active{background:var(--eg-blue-lt);border-color:var(--eg-blue);}
+  .mode-icon{font-size:20px;}
+  .mode-label{font-size:11px;font-weight:700;color:var(--eg-muted);}
+  .mode-pill.active .mode-label{color:var(--eg-blue);}
+  .btn-primary{background:var(--eg-blue);color:#fff;border:none;border-radius:14px;padding:16px;width:100%;font-size:16px;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;transition:opacity .15s;}
+  .btn-primary:hover{opacity:.88;}
+  .sign-in-txt{text-align:center;margin-top:14px;font-size:13px;color:var(--eg-muted);}
+  .sign-in-txt a{color:var(--eg-blue);font-weight:700;cursor:pointer;}
+
+  /* SCREEN 2 — Home / Search */
+  .s2-header{background:var(--eg-blue);padding:20px 20px 56px;}
+  .s2-header-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+  .s2-greeting{font-size:13px;color:rgba(255,255,255,.72);}
+  .s2-name{font-size:18px;font-weight:800;color:#fff;}
+  .avatar{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;}
+  .s2-search-card{background:var(--eg-white);border-radius:20px;margin:0 16px;margin-top:-38px;box-shadow:0 8px 32px rgba(26,111,232,.14);padding:16px;}
+  .search-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--eg-border);}
+  .search-row:last-child{border-bottom:none;}
+  .srch-dot{width:10px;height:10px;border-radius:50%;}
+  .srch-dot.from{background:var(--eg-blue);}
+  .srch-dot.to{background:var(--eg-orange);}
+  .srch-line-col{display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 0;}
+  .srch-vline{width:1.5px;height:24px;background:var(--eg-border);}
+  .search-input{flex:1;font-size:14px;font-weight:600;color:var(--eg-text);font-family:'Nunito',sans-serif;border:none;outline:none;background:transparent;}
+  .search-input::placeholder{color:var(--eg-muted);font-weight:500;}
+  .swap-btn{width:32px;height:32px;border-radius:50%;background:var(--eg-blue-lt);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;}
+  .date-row{display:flex;gap:8px;margin-top:12px;}
+  .date-chip{flex:1;background:var(--eg-gray);border-radius:10px;padding:10px 12px;font-size:12px;font-weight:700;color:var(--eg-muted);display:flex;align-items:center;gap:6px;cursor:pointer;}
+  .date-chip.active{background:var(--eg-blue-lt);color:var(--eg-blue);}
+  .srch-btn{background:var(--eg-blue);color:#fff;border:none;border-radius:12px;padding:12px;width:100%;font-size:14px;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;margin-top:12px;}
+  .section-title{font-size:16px;font-weight:800;color:var(--eg-text);padding:0 16px;margin:20px 0 12px;}
+  .transport-chips{display:flex;gap:8px;padding:0 16px;overflow-x:auto;scrollbar-width:none;}
+  .transport-chip{display:flex;align-items:center;gap:6px;background:var(--eg-white);border:1.5px solid var(--eg-border);border-radius:20px;padding:8px 14px;white-space:nowrap;cursor:pointer;font-size:12px;font-weight:700;color:var(--eg-muted);transition:all .15s;flex-shrink:0;}
+  .transport-chip.active{background:var(--eg-blue-lt);border-color:var(--eg-blue);color:var(--eg-blue);}
+  .routes-list{padding:0 16px;display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
+  .route-card{background:var(--eg-white);border:1.5px solid var(--eg-border);border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:border-color .15s;}
+  .route-card:hover{border-color:var(--eg-blue);}
+  .route-icon-box{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+  .route-info{flex:1;}
+  .route-name{font-size:13px;font-weight:800;color:var(--eg-text);}
+  .route-detail{font-size:11px;color:var(--eg-muted);margin-top:2px;}
+  .route-price{font-size:15px;font-weight:800;color:var(--eg-blue);}
+  .route-time{font-size:10px;color:var(--eg-muted);text-align:right;}
+
+  /* SCREEN 3 — Route Results */
+  .s3-header{background:var(--eg-white);padding:16px 20px;border-bottom:1px solid var(--eg-border);}
+  .back-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+  .back-btn{width:34px;height:34px;border-radius:50%;background:var(--eg-gray);border:none;cursor:pointer;font-size:14px;}
+  .s3-title{font-size:15px;font-weight:800;color:var(--eg-text);}
+  .s3-sub{font-size:12px;color:var(--eg-muted);}
+  .route-path{display:flex;align-items:center;gap:8px;background:var(--eg-gray);border-radius:12px;padding:10px 14px;}
+  .rp-city{font-size:13px;font-weight:800;color:var(--eg-text);}
+  .rp-arrow{flex:1;text-align:center;color:var(--eg-muted);font-size:16px;}
+  .rp-date{font-size:11px;color:var(--eg-muted);}
+  .filter-row{display:flex;gap:8px;padding:12px 16px;overflow-x:auto;scrollbar-width:none;}
+  .filter-chip{background:var(--eg-white);border:1.5px solid var(--eg-border);border-radius:20px;padding:7px 14px;font-size:12px;font-weight:700;color:var(--eg-muted);white-space:nowrap;cursor:pointer;flex-shrink:0;}
+  .filter-chip.active{background:var(--eg-blue);border-color:var(--eg-blue);color:#fff;}
+  .results-list{padding:0 16px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;flex:1;margin-bottom:16px;}
+  .result-card{background:var(--eg-white);border:1.5px solid var(--eg-border);border-radius:18px;padding:16px;cursor:pointer;transition:all .15s;}
+  .result-card:hover{border-color:var(--eg-blue);box-shadow:0 4px 16px rgba(26,111,232,.1);}
+  .rc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;}
+  .rc-operator{font-size:12px;font-weight:800;color:var(--eg-blue);}
+  .rc-badge{background:var(--eg-green-lt);color:var(--eg-green);font-size:10px;font-weight:800;border-radius:20px;padding:3px 10px;}
+  .rc-timing{display:flex;align-items:center;gap:0;margin-bottom:12px;}
+  .rc-time{font-family:'Poppins',sans-serif;font-size:18px;font-weight:700;color:var(--eg-text);}
+  .rc-dur{flex:1;text-align:center;font-size:11px;color:var(--eg-muted);position:relative;}
+  .rc-dur::before{content:'';position:absolute;left:8px;right:8px;top:50%;height:1.5px;background:var(--eg-border);}
+  .rc-dur span{background:#fff;position:relative;padding:0 6px;}
+  .rc-bottom{display:flex;justify-content:space-between;align-items:center;}
+  .rc-seats{font-size:11px;color:var(--eg-muted);}
+  .rc-price-box{text-align:right;}
+  .rc-price{font-size:18px;font-weight:800;color:var(--eg-blue);}
+  .rc-pp{font-size:10px;color:var(--eg-muted);}
+  .rc-amenities{display:flex;gap:6px;margin-top:8px;}
+  .rc-am{font-size:10px;background:var(--eg-gray);border-radius:6px;padding:3px 8px;color:var(--eg-muted);font-weight:600;}
+
+  /* SCREEN 4 — Booking & Payment */
+  .s4-header{background:var(--eg-white);padding:16px 20px;border-bottom:1px solid var(--eg-border);}
+  .s4-title{font-size:17px;font-weight:800;color:var(--eg-text);}
+  .s4-body{padding:16px;flex:1;overflow-y:auto;}
+  .trip-summary{background:linear-gradient(135deg,#1A6FE8,#0D4CB0);border-radius:18px;padding:18px;margin-bottom:16px;color:#fff;}
+  .ts-header{font-size:11px;font-weight:700;color:rgba(255,255,255,.7);margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em;}
+  .ts-route{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .ts-city{font-size:16px;font-weight:800;}
+  .ts-arrow{font-size:14px;color:rgba(255,255,255,.6);}
+  .ts-details{display:flex;gap:16px;}
+  .ts-detail{font-size:11px;color:rgba(255,255,255,.7);}
+  .ts-detail strong{display:block;font-size:13px;color:#fff;font-weight:700;}
+  .form-section{background:var(--eg-white);border:1.5px solid var(--eg-border);border-radius:18px;padding:16px;margin-bottom:12px;}
+  .form-section-title{font-size:13px;font-weight:800;color:var(--eg-text);margin-bottom:12px;}
+  .form-field{margin-bottom:10px;}
+  .field-label{font-size:11px;font-weight:700;color:var(--eg-muted);margin-bottom:4px;}
+  .field-input{width:100%;background:var(--eg-gray);border:1.5px solid var(--eg-border);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600;color:var(--eg-text);font-family:'Nunito',sans-serif;outline:none;}
+  .field-input:focus{border-color:var(--eg-blue);background:#fff;}
+  .seat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px;}
+  .seat{width:100%;aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;cursor:pointer;border:1.5px solid var(--eg-border);background:var(--eg-white);color:var(--eg-muted);transition:all .15s;}
+  .seat.occupied{background:var(--eg-border);color:var(--eg-border);cursor:not-allowed;border-color:transparent;}
+  .seat.selected{background:var(--eg-blue);border-color:var(--eg-blue);color:#fff;}
+  .seat.available:hover{border-color:var(--eg-blue);color:var(--eg-blue);}
+  .payment-options{display:flex;flex-direction:column;gap:8px;}
+  .pay-opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--eg-border);border-radius:12px;padding:12px;cursor:pointer;transition:all .15s;}
+  .pay-opt.selected{border-color:var(--eg-blue);background:var(--eg-blue-lt);}
+  .pay-icon{font-size:20px;}
+  .pay-name{font-size:13px;font-weight:700;color:var(--eg-text);}
+  .pay-sub{font-size:11px;color:var(--eg-muted);}
+  .pay-radio{margin-left:auto;width:18px;height:18px;border-radius:50%;border:2px solid var(--eg-border);display:flex;align-items:center;justify-content:center;}
+  .pay-opt.selected .pay-radio{border-color:var(--eg-blue);}
+  .pay-radio-dot{width:8px;height:8px;border-radius:50%;background:var(--eg-blue);display:none;}
+  .pay-opt.selected .pay-radio-dot{display:block;}
+  .price-row{display:flex;justify-content:space-between;padding:6px 0;font-size:13px;color:var(--eg-muted);}
+  .price-row.total{font-size:15px;font-weight:800;color:var(--eg-text);border-top:1.5px solid var(--eg-border);margin-top:4px;padding-top:10px;}
+
+  /* SCREEN 5 — Ticket */
+  .s5-body{flex:1;padding:16px;background:var(--eg-gray);}
+  .s5-success{text-align:center;padding:24px 0 20px;}
+  .success-ring{width:72px;height:72px;border-radius:50%;background:var(--eg-green-lt);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:32px;}
+  .s5-title{font-size:20px;font-weight:800;color:var(--eg-text);}
+  .s5-sub{font-size:13px;color:var(--eg-muted);margin-top:4px;}
+  .ticket-card{background:var(--eg-white);border-radius:22px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.06);}
+  .ticket-top{background:linear-gradient(135deg,#1A6FE8,#0D4CB0);padding:20px;}
+  .tk-logo{font-family:'Poppins',sans-serif;font-size:14px;font-weight:700;color:rgba(255,255,255,.8);margin-bottom:10px;}
+  .tk-route{display:flex;align-items:center;gap:8px;}
+  .tk-city{font-size:22px;font-weight:800;color:#fff;}
+  .tk-arr{font-size:16px;color:rgba(255,255,255,.6);}
+  .tk-date{font-size:12px;color:rgba(255,255,255,.7);margin-top:6px;}
+  .ticket-notch{display:flex;align-items:center;position:relative;margin:0 -1px;}
+  .notch-line{flex:1;height:1.5px;border-top:1.5px dashed var(--eg-border);}
+  .notch-circle{width:24px;height:24px;border-radius:50%;background:var(--eg-gray);}
+  .ticket-body{padding:18px;}
+  .tk-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;}
+  .tk-field label{font-size:10px;font-weight:700;color:var(--eg-muted);text-transform:uppercase;letter-spacing:.05em;}
+  .tk-field p{font-size:14px;font-weight:800;color:var(--eg-text);margin-top:2px;}
+  .qr-section{display:flex;align-items:center;gap:16px;background:var(--eg-gray);border-radius:14px;padding:14px;}
+  .qr-box{width:70px;height:70px;border-radius:10px;overflow:hidden;flex-shrink:0;}
+  .qr-info{font-size:11px;color:var(--eg-muted);line-height:1.6;}
+  .pnr{font-size:16px;font-weight:800;color:var(--eg-text);letter-spacing:.06em;margin-top:4px;}
+  .action-btns{display:flex;gap:10px;margin-top:16px;}
+  .btn-outline{flex:1;background:var(--eg-white);border:1.5px solid var(--eg-border);border-radius:12px;padding:13px;font-size:13px;font-weight:700;color:var(--eg-text);cursor:pointer;font-family:'Nunito',sans-serif;}
+  .btn-filled{flex:1;background:var(--eg-blue);border:none;border-radius:12px;padding:13px;font-size:13px;font-weight:800;color:#fff;cursor:pointer;font-family:'Nunito',sans-serif;}
+
+  /* bottom nav */
+  .bottom-nav{background:var(--eg-white);border-top:1px solid var(--eg-border);display:flex;padding:10px 0 16px;}
+  .bnav{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;}
+  .bnav-icon{font-size:20px;}
+  .bnav-label{font-size:10px;font-weight:700;color:var(--eg-muted);}
+  .bnav.active .bnav-label{color:var(--eg-blue);}
+  .bnav.active .bnav-icon{filter:none;}
+  .nb-dot{width:4px;height:4px;border-radius:50%;background:var(--eg-blue);margin-top:1px;}
+</style>
+
+<h2 class="sr-only">EasyGo transport booking app — 5 interactive UI screens: Onboarding, Home/Search, Route Results, Booking & Payment, and Ticket Confirmation.</h2>
+
+<div class="app-label">EasyGo — Transport Booking App</div>
+
+<div class="screen-nav">
+  <button class="snav active" onclick="showScreen(1)">1. Onboarding</button>
+  <button class="snav" onclick="showScreen(2)">2. Home</button>
+  <button class="snav" onclick="showScreen(3)">3. Results</button>
+  <button class="snav" onclick="showScreen(4)">4. Booking</button>
+  <button class="snav" onclick="showScreen(5)">5. Ticket</button>
+</div>
+
+<div class="phone-wrap">
+<div class="phone-frame">
+
+  <div class="status-bar">
+    <span>9:41</span>
+    <div class="status-icons">
+      <svg width="16" height="11" viewBox="0 0 16 11"><rect x="0" y="4" width="3" height="7" rx="1" fill="#1A1D23"/><rect x="4.5" y="2.5" width="3" height="8.5" rx="1" fill="#1A1D23"/><rect x="9" y="0.5" width="3" height="10.5" rx="1" fill="#1A1D23"/><rect x="13.5" y="0.5" width="2.5" height="10.5" rx="1" fill="#E8ECF2"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.5C10.5 2.5 12.7 3.6 14.2 5.3L15.5 4C13.7 1.9 11 .5 8 .5S2.3 1.9.5 4L1.8 5.3C3.3 3.6 5.5 2.5 8 2.5z" fill="#1A1D23"/><path d="M8 5.5C9.8 5.5 11.4 6.3 12.5 7.6L13.8 6.3C12.3 4.7 10.3 3.5 8 3.5S3.7 4.7 2.2 6.3l1.3 1.3C4.6 6.3 6.2 5.5 8 5.5z" fill="#1A1D23"/><circle cx="8" cy="10" r="2" fill="#1A1D23"/></svg>
+      <span style="font-size:12px;font-weight:700;">100%</span>
+    </div>
+  </div>
+
+  <!-- SCREEN 1: ONBOARDING -->
+  <div class="screen active" id="s1">
+    <div class="s1-hero">
+      <div class="s1-circle1"></div>
+      <div class="s1-circle2"></div>
+      <div class="s1-logo">
+        <div class="s1-logo-mark">🚌</div>
+        <div class="s1-logo-text">easy<span>go</span></div>
+      </div>
+      <div class="s1-bus-card">
+        <div class="s1-route-row">
+          <div class="s1-dot"></div>
+          <div class="s1-city">Coimbatore</div>
+          <div class="s1-line"></div>
+          <div class="s1-city">Chennai</div>
+          <div class="s1-dot dest"></div>
+        </div>
+        <div class="s1-chip-row">
+          <div class="s1-chip">🚌 AC Sleeper</div>
+          <div class="s1-chip">⏱ 7h 30m</div>
+          <div class="s1-chip">₹650</div>
+        </div>
+      </div>
+      <div class="s1-headline">Travel Smarter,<br>Go Anywhere</div>
+      <div class="s1-sub" style="margin-bottom:28px;">Book buses, trains, cabs & autos<br>all in one place</div>
+    </div>
+    <div class="s1-bottom">
+      <div class="mode-pills">
+        <div class="mode-pill active"><div class="mode-icon">🚌</div><div class="mode-label">Bus</div></div>
+        <div class="mode-pill"><div class="mode-icon">🚆</div><div class="mode-label">Train</div></div>
+        <div class="mode-pill"><div class="mode-icon">🚕</div><div class="mode-label">Cab</div></div>
+        <div class="mode-pill"><div class="mode-icon">🛺</div><div class="mode-label">Auto</div></div>
+      </div>
+      <button class="btn-primary" onclick="showScreen(2)">Get Started →</button>
+      <div class="sign-in-txt">Already have an account? <a onclick="showScreen(2)">Sign in</a></div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: HOME / SEARCH -->
+  <div class="screen" id="s2">
+    <div class="s2-header">
+      <div class="s2-header-top">
+        <div>
+          <div class="s2-greeting">Good morning 👋</div>
+          <div class="s2-name">Arjun Kumar</div>
+        </div>
+        <div class="avatar">AK</div>
+      </div>
+    </div>
+    <div class="s2-search-card">
+      <div style="display:flex;align-items:stretch;gap:10px;">
+        <div class="srch-line-col">
+          <div class="srch-dot from"></div>
+          <div class="srch-vline"></div>
+          <div class="srch-dot to"></div>
+        </div>
+        <div style="flex:1;">
+          <div class="search-row" style="padding-top:0;">
+            <input class="search-input" placeholder="From — Coimbatore" value="Coimbatore">
+          </div>
+          <div class="search-row" style="padding-bottom:0;border:none;">
+            <input class="search-input" placeholder="To — Where are you going?">
+          </div>
+        </div>
+        <button class="swap-btn">⇅</button>
+      </div>
+      <div class="date-row">
+        <div class="date-chip active">📅 Today, 4 May</div>
+        <div class="date-chip">👤 1 Passenger</div>
+        <div class="date-chip active">🚌 Bus</div>
+      </div>
+      <button class="srch-btn" onclick="showScreen(3)">Search Rides</button>
+    </div>
+
+    <div class="section-title">Choose Transport</div>
+    <div class="transport-chips">
+      <div class="transport-chip active">🚌 Bus</div>
+      <div class="transport-chip">🚆 Train</div>
+      <div class="transport-chip">🚕 Cab</div>
+      <div class="transport-chip">🛺 Auto</div>
+    </div>
+
+    <div class="section-title">Recent Routes</div>
+    <div class="routes-list">
+      <div class="route-card" onclick="showScreen(3)">
+        <div class="route-icon-box" style="background:#EBF3FF;">🚌</div>
+        <div class="route-info">
+          <div class="route-name">Coimbatore → Chennai</div>
+          <div class="route-detail">TNSTC, AC Sleeper · 7h 30m</div>
+        </div>
+        <div style="text-align:right;"><div class="route-price">₹650</div><div class="route-time">10 trips</div></div>
+      </div>
+      <div class="route-card">
+        <div class="route-icon-box" style="background:#FFF3E8;">🚆</div>
+        <div class="route-info">
+          <div class="route-name">Coimbatore → Bangalore</div>
+          <div class="route-detail">Udyan Exp · 5h 10m</div>
+        </div>
+        <div style="text-align:right;"><div class="route-price">₹420</div><div class="route-time">3 trips</div></div>
+      </div>
+      <div class="route-card">
+        <div class="route-icon-box" style="background:#F0FFF4;">🚕</div>
+        <div class="route-info">
+          <div class="route-name">Coimbatore → Ooty</div>
+          <div class="route-detail">Cab · 2h 15m · Sedan</div>
+        </div>
+        <div style="text-align:right;"><div class="route-price">₹1,200</div><div class="route-time">2 trips</div></div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="bnav active"><div class="bnav-icon">🏠</div><div class="bnav-label">Home</div><div class="nb-dot"></div></div>
+      <div class="bnav"><div class="bnav-icon">🎟</div><div class="bnav-label">Tickets</div></div>
+      <div class="bnav"><div class="bnav-icon">🔔</div><div class="bnav-label">Alerts</div></div>
+      <div class="bnav"><div class="bnav-icon">👤</div><div class="bnav-label">Profile</div></div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: ROUTE RESULTS -->
+  <div class="screen" id="s3">
+    <div class="s3-header">
+      <div class="back-row">
+        <button class="back-btn" onclick="showScreen(2)">←</button>
+        <div><div class="s3-title">Available Rides</div><div class="s3-sub">Showing 6 results</div></div>
+      </div>
+      <div class="route-path">
+        <div class="rp-city">Coimbatore</div>
+        <div class="rp-arrow">→</div>
+        <div class="rp-city">Chennai</div>
+        <div style="margin-left:auto;"><div class="rp-date">Today · 1 Pax</div></div>
+      </div>
+    </div>
+    <div class="filter-row">
+      <div class="filter-chip active">All</div>
+      <div class="filter-chip">🚌 Bus</div>
+      <div class="filter-chip">🚆 Train</div>
+      <div class="filter-chip">🚕 Cab</div>
+      <div class="filter-chip">Cheapest</div>
+      <div class="filter-chip">Fastest</div>
+    </div>
+    <div class="results-list">
+      <div class="result-card" onclick="showScreen(4)">
+        <div class="rc-top"><span class="rc-operator">TNSTC Ultra Deluxe</span><span class="rc-badge">4 seats left</span></div>
+        <div class="rc-timing">
+          <div class="rc-time">22:00</div>
+          <div class="rc-dur"><span>7h 30m</span></div>
+          <div class="rc-time">05:30</div>
+        </div>
+        <div class="rc-bottom">
+          <div><div class="rc-seats">🚌 AC Sleeper</div>
+          <div class="rc-amenities"><span class="rc-am">WiFi</span><span class="rc-am">Charging</span><span class="rc-am">Blanket</span></div></div>
+          <div class="rc-price-box"><div class="rc-price">₹650</div><div class="rc-pp">per person</div></div>
+        </div>
+      </div>
+      <div class="result-card" onclick="showScreen(4)">
+        <div class="rc-top"><span class="rc-operator">KPN Travels</span><span class="rc-badge" style="background:#FFF1E6;color:#F97316;">8 seats left</span></div>
+        <div class="rc-timing">
+          <div class="rc-time">21:30</div>
+          <div class="rc-dur"><span>7h 45m</span></div>
+          <div class="rc-time">05:15</div>
+        </div>
+        <div class="rc-bottom">
+          <div><div class="rc-seats">🚌 Multi-Axle</div>
+          <div class="rc-amenities"><span class="rc-am">WiFi</span><span class="rc-am">TV</span></div></div>
+          <div class="rc-price-box"><div class="rc-price">₹550</div><div class="rc-pp">per person</div></div>
+        </div>
+      </div>
+      <div class="result-card">
+        <div class="rc-top"><span class="rc-operator" style="color:#F97316;">Udyan Express 🚆</span><span class="rc-badge">Confirmed</span></div>
+        <div class="rc-timing">
+          <div class="rc-time">21:10</div>
+          <div class="rc-dur"><span>5h 10m</span></div>
+          <div class="rc-time">02:20</div>
+        </div>
+        <div class="rc-bottom">
+          <div><div class="rc-seats">3A · Sleeper</div></div>
+          <div class="rc-price-box"><div class="rc-price">₹420</div><div class="rc-pp">per person</div></div>
+        </div>
+      </div>
+      <div class="result-card">
+        <div class="rc-top"><span class="rc-operator" style="color:#16A34A;">Olakabs Sedan 🚕</span><span class="rc-badge" style="background:#DCFCE7;color:#16A34A;">Available Now</span></div>
+        <div class="rc-timing">
+          <div class="rc-time">Now</div>
+          <div class="rc-dur"><span>6h 45m</span></div>
+          <div class="rc-time">+6h</div>
+        </div>
+        <div class="rc-bottom">
+          <div><div class="rc-seats">4 seater · AC</div></div>
+          <div class="rc-price-box"><div class="rc-price">₹3,200</div><div class="rc-pp">whole cab</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="bnav"><div class="bnav-icon">🏠</div><div class="bnav-label">Home</div></div>
+      <div class="bnav active"><div class="bnav-icon">🔍</div><div class="bnav-label">Search</div><div class="nb-dot"></div></div>
+      <div class="bnav"><div class="bnav-icon">🔔</div><div class="bnav-label">Alerts</div></div>
+      <div class="bnav"><div class="bnav-icon">👤</div><div class="bnav-label">Profile</div></div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: BOOKING & PAYMENT -->
+  <div class="screen" id="s4">
+    <div class="s4-header">
+      <div class="back-row" style="margin-bottom:0;">
+        <button class="back-btn" onclick="showScreen(3)">←</button>
+        <div class="s4-title">Complete Booking</div>
+      </div>
+    </div>
+    <div class="s4-body">
+      <div class="trip-summary">
+        <div class="ts-header">TNSTC Ultra Deluxe · AC Sleeper</div>
+        <div class="ts-route">
+          <div class="ts-city">CBE</div>
+          <div class="ts-arrow">──────→</div>
+          <div class="ts-city">MAS</div>
+        </div>
+        <div class="ts-date" style="font-size:12px;color:rgba(255,255,255,.7);margin-bottom:10px;">Today, 4 May · Dep 22:00 · Arr 05:30</div>
+        <div class="ts-details">
+          <div class="ts-detail"><span>Duration</span><strong>7h 30m</strong></div>
+          <div class="ts-detail"><span>Class</span><strong>AC Sleeper</strong></div>
+          <div class="ts-detail"><span>Fare</span><strong>₹650</strong></div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">Passenger Details</div>
+        <div class="form-field">
+          <div class="field-label">Full Name</div>
+          <input class="field-input" value="Arjun Kumar" type="text">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-field">
+            <div class="field-label">Age</div>
+            <input class="field-input" value="28" type="number">
+          </div>
+          <div class="form-field">
+            <div class="field-label">Gender</div>
+            <input class="field-input" value="Male" type="text">
+          </div>
+        </div>
+        <div class="form-field">
+          <div class="field-label">Mobile Number</div>
+          <input class="field-input" value="+91 98765 43210" type="tel">
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">Choose Your Seat</div>
+        <div style="display:flex;gap:10px;font-size:11px;color:var(--eg-muted);margin-bottom:8px;">
+          <span>🟦 Selected</span><span>⬜ Available</span><span style="color:var(--eg-border);">▪ Booked</span>
+        </div>
+        <div class="seat-grid">
+          <div class="seat occupied">A1</div>
+          <div class="seat occupied">A2</div>
+          <div class="seat available">A3</div>
+          <div class="seat selected">A4</div>
+          <div class="seat available">B1</div>
+          <div class="seat occupied">B2</div>
+          <div class="seat available">B3</div>
+          <div class="seat available">B4</div>
+          <div class="seat occupied">C1</div>
+          <div class="seat available">C2</div>
+          <div class="seat occupied">C3</div>
+          <div class="seat available">C4</div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">Payment Method</div>
+        <div class="payment-options">
+          <div class="pay-opt selected">
+            <div class="pay-icon">📱</div>
+            <div><div class="pay-name">UPI</div><div class="pay-sub">GPay, PhonePe, Paytm</div></div>
+            <div class="pay-radio"><div class="pay-radio-dot"></div></div>
+          </div>
+          <div class="pay-opt">
+            <div class="pay-icon">💳</div>
+            <div><div class="pay-name">Debit / Credit Card</div><div class="pay-sub">Visa, Mastercard, Rupay</div></div>
+            <div class="pay-radio"><div class="pay-radio-dot"></div></div>
+          </div>
+          <div class="pay-opt">
+            <div class="pay-icon">🏦</div>
+            <div><div class="pay-name">Net Banking</div><div class="pay-sub">All major banks</div></div>
+            <div class="pay-radio"><div class="pay-radio-dot"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">Price Breakdown</div>
+        <div class="price-row"><span>Base Fare (1 seat)</span><span>₹650</span></div>
+        <div class="price-row"><span>Convenience Fee</span><span>₹25</span></div>
+        <div class="price-row"><span>GST (5%)</span><span>₹33</span></div>
+        <div class="price-row total"><span>Total Amount</span><span>₹708</span></div>
+      </div>
+
+      <button class="btn-primary" onclick="showScreen(5)" style="margin-bottom:20px;">Pay ₹708 Securely 🔒</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: TICKET CONFIRMATION -->
+  <div class="screen" id="s5">
+    <div class="s5-body">
+      <div class="s5-success">
+        <div class="success-ring">✓</div>
+        <div class="s5-title">Booking Confirmed!</div>
+        <div class="s5-sub">Your ticket has been sent to your email</div>
+      </div>
+
+      <div class="ticket-card">
+        <div class="ticket-top">
+          <div class="tk-logo">easygo · TNSTC Ultra Deluxe</div>
+          <div class="tk-route">
+            <div class="tk-city">CBE</div>
+            <div class="tk-arr">──────→</div>
+            <div class="tk-city">MAS</div>
+          </div>
+          <div class="tk-date">Today, 4 May 2026 · Dep 22:00</div>
+        </div>
+        <div class="ticket-notch">
+          <div class="notch-circle"></div>
+          <div class="notch-line"></div>
+          <div class="notch-circle"></div>
+        </div>
+        <div class="ticket-body">
+          <div class="tk-grid">
+            <div class="tk-field"><label>Passenger</label><p>Arjun Kumar</p></div>
+            <div class="tk-field"><label>Seat No.</label><p>A4 (Lower)</p></div>
+            <div class="tk-field"><label>Boarding</label><p>Ukkadam BS</p></div>
+            <div class="tk-field"><label>Arrival</label><p>Koyambedu BS</p></div>
+            <div class="tk-field"><label>Class</label><p>AC Sleeper</p></div>
+            <div class="tk-field"><label>Amount Paid</label><p style="color:var(--eg-blue);">₹708</p></div>
+          </div>
+          <div class="qr-section">
+            <div class="qr-box">
+              <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+                <rect width="70" height="70" fill="#fff"/>
+                <rect x="5" y="5" width="25" height="25" rx="2" fill="none" stroke="#1A6FE8" stroke-width="2.5"/>
+                <rect x="10" y="10" width="15" height="15" rx="1" fill="#1A6FE8"/>
+                <rect x="40" y="5" width="25" height="25" rx="2" fill="none" stroke="#1A6FE8" stroke-width="2.5"/>
+                <rect x="45" y="10" width="15" height="15" rx="1" fill="#1A6FE8"/>
+                <rect x="5" y="40" width="25" height="25" rx="2" fill="none" stroke="#1A6FE8" stroke-width="2.5"/>
+                <rect x="10" y="45" width="15" height="15" rx="1" fill="#1A6FE8"/>
+                <rect x="40" y="40" width="5" height="5" fill="#1A6FE8"/>
+                <rect x="48" y="40" width="5" height="5" fill="#1A6FE8"/>
+                <rect x="56" y="40" width="8" height="5" fill="#1A6FE8"/>
+                <rect x="40" y="48" width="8" height="5" fill="#1A6FE8"/>
+                <rect x="51" y="48" width="5" height="5" fill="#1A6FE8"/>
+                <rect x="59" y="48" width="5" height="5" fill="#1A6FE8"/>
+                <rect x="40" y="56" width="5" height="8" fill="#1A6FE8"/>
+                <rect x="48" y="56" width="8" height="8" fill="#1A6FE8"/>
+                <rect x="59" y="56" width="5" height="8" fill="#1A6FE8"/>
+              </svg>
+            </div>
+            <div>
+              <div class="qr-info">Booking Reference</div>
+              <div class="pnr">EG-2606-CBE</div>
+              <div class="qr-info" style="margin-top:4px;">Show QR at boarding point<br>Valid for today only</div>
+            </div>
+          </div>
+          <div class="action-btns">
+            <button class="btn-outline">📥 Download</button>
+            <button class="btn-outline">📤 Share</button>
+            <button class="btn-filled" onclick="showScreen(2)">🏠 Home</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="bnav"><div class="bnav-icon">🏠</div><div class="bnav-label">Home</div></div>
+      <div class="bnav active"><div class="bnav-icon">🎟</div><div class="bnav-label">Tickets</div><div class="nb-dot"></div></div>
+      <div class="bnav"><div class="bnav-icon">🔔</div><div class="bnav-label">Alerts</div></div>
+      <div class="bnav"><div class="bnav-icon">👤</div><div class="bnav-label">Profile</div></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+function showScreen(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.snav').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.querySelectorAll('.snav')[n-1].classList.add('active');
+}
+document.querySelectorAll('.mode-pill').forEach(p=>{
+  p.addEventListener('click',()=>{
+    document.querySelectorAll('.mode-pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');
+  });
+});
+document.querySelectorAll('.transport-chip').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('.transport-chip').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+  });
+});
+document.querySelectorAll('.filter-chip').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-chip').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+  });
+});
+document.querySelectorAll('.seat.available').forEach(s=>{
+  s.addEventListener('click',()=>{
+    document.querySelectorAll('.seat.selected').forEach(x=>{x.classList.remove('selected');x.classList.add('available');});
+    s.classList.remove('available');s.classList.add('selected');
+  });
+});
+document.querySelectorAll('.pay-opt').forEach(p=>{
+  p.addEventListener('click',()=>{
+    document.querySelectorAll('.pay-opt').forEach(x=>x.classList.remove('selected'));
+    p.classList.add('selected');
+  });
+});
+</script>
