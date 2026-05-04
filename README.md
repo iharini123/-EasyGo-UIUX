@@ -14,4 +14,4 @@ Designed a modern and user-friendly transport booking mobile app using Figma.
 
 
 ## Author
-Your Name
+Sriharini s
